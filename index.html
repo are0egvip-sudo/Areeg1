@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ZenoAll - زخرفة وتهاني واقتباسات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="animated-bg">
+        <div class="bg-circle circle1"></div>
+        <div class="bg-circle circle2"></div>
+        <div class="bg-circle circle3"></div>
+    </div>
+
+    <!-- شاشة الترحيب -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-star"></i>
+            </div>
+            <h1>ZenoAll</h1>
+        </div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div class="main-site" id="mainSite">
+        <!-- الهيدر -->
+        <div class="glass-header">
+            <div class="glass-logo">
+                <div class="glass-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h1>ZenoAll</h1>
+            </div>
+            <div class="glass-badge">
+                <i class="fas fa-heart" style="color: #3b82f6;"></i> v2.0
+            </div>
+        </div>
+
+        <!-- القائمة العلوية -->
+        <div class="modern-nav">
+            <button class="modern-nav-btn active" onclick="switchSection('home')">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button class="modern-nav-btn" onclick="switchSection('decorate')">
+                <i class="fas fa-palette"></i>
+                <span>زخرفة</span>
+            </button>
+            <button class="modern-nav-btn" onclick="switchSection('greetings')">
+                <i class="fas fa-heart"></i>
+                <span>تهاني</span>
+            </button>
+            <button class="modern-nav-btn" onclick="switchSection('quotes')">
+                <i class="fas fa-quote-right"></i>
+                <span>اقتباسات</span>
+            </button>
+            <button class="modern-nav-btn" onclick="switchSection('info')">
+                <i class="fas fa-info-circle"></i>
+                <span>دعم</span>
+            </button>
+        </div>
+
+        <!-- ===== الصفحة الرئيسية ===== -->
+        <div id="homeSection" class="section active">
+            <div class="glass-card">
+                <h2 class="home-title">مرحباً بك</h2>
+                <p class="home-desc">اختر ما تريد من الخدمات المتاحة</p>
+                
+                <div class="home-grid">
+                    <div class="home-modern-card" onclick="switchSection('decorate')">
+                        <i class="fas fa-palette"></i>
+                        <h3>زخرفة</h3>
+                        <p>حوّل النص لأنماط</p>
+                    </div>
+                    <div class="home-modern-card" onclick="switchSection('greetings')">
+                        <i class="fas fa-heart"></i>
+                        <h3>تهاني</h3>
+                        <p>تهاني طويلة وقصيرة</p>
+                    </div>
+                    <div class="home-modern-card" onclick="switchSection('quotes')">
+                        <i class="fas fa-quote-right"></i>
+                        <h3>اقتباسات</h3>
+                        <p>أجمل الاقتباسات</p>
+                    </div>
+                    <div class="home-modern-card" onclick="switchSection('info')">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>دعم</h3>
+                        <p>تواصل مباشر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== قسم الزخرفة ===== -->
+        <div id="decorateSection" class="section">
+            <div class="glass-card">
+                <input type="text" class="neon-input" id="decorateInput" placeholder="اكتب النص هنا..." value="Zeno">
+
+                <div class="neon-result">
+                    <div class="neon-text" id="decoratedText">𝐙𝐞𝐧𝐨</div>
+                </div>
+
+                <div class="style-grid" id="styleSelector"></div>
+
+                <button class="gradient-btn" onclick="copyDecorated()">
+                    <i class="fas fa-copy"></i> نسخ الزخرفة
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== قسم التهاني ===== -->
+        <div id="greetingsSection" class="section">
+            <div class="glass-card">
+                <div class="field-group">
+                    <input type="text" id="fromName" placeholder="من">
+                    <input type="text" id="toName" placeholder="إلى">
+                </div>
+
+                <div class="category-flex">
+                    <button class="category-pill active" onclick="filterGreetings('all', this)">الكل</button>
+                    <button class="category-pill" onclick="filterGreetings('short', this)">قصيرة</button>
+                    <button class="category-pill" onclick="filterGreetings('long', this)">طويلة</button>
+                    <button class="category-pill" onclick="filterGreetings('love', this)">حب</button>
+                    <button class="category-pill" onclick="filterGreetings('birthday', this)">ميلاد</button>
+                    <button class="category-pill" onclick="filterGreetings('success', this)">نجاح</button>
+                </div>
+
+                <div class="items-grid" id="greetingsGrid"></div>
+
+                <div class="pagination-modern">
+                    <button class="page-circle" id="prevGreetingPage" onclick="changeGreetingPage(-1)" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <span class="page-info" id="greetingPageInfo">1 / 1</span>
+                    <button class="page-circle" id="nextGreetingPage" onclick="changeGreetingPage(1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== قسم الاقتباسات ===== -->
+        <div id="quotesSection" class="section">
+            <div class="glass-card">
+                <div class="category-flex">
+                    <button class="category-pill active" onclick="filterQuotes('all', this)">الكل</button>
+                    <button class="category-pill" onclick="filterQuotes('love', this)">حب</button>
+                    <button class="category-pill" onclick="filterQuotes('life', this)">حياة</button>
+                    <button class="category-pill" onclick="filterQuotes('hope', this)">أمل</button>
+                    <button class="category-pill" onclick="filterQuotes('motivation', this)">تحفيز</button>
+                    <button class="category-pill" onclick="filterQuotes('wisdom', this)">حكم</button>
+                </div>
+
+                <div class="items-grid" id="quotesGrid"></div>
+            </div>
+        </div>
+
+        <!-- ===== قسم المعلومات ===== -->
+        <div id="infoSection" class="section">
+            <div class="glass-card">
+                <div class="profile-circle">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h2 class="info-name">الدعم المباشر</h2>
+                <p class="info-bio">تواصل معنا عبر القنوات التالية</p>
+
+                <div class="contact-modern">
+                    <div class="contact-row">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-label">رقم الدعم</div>
+                            <div class="contact-value" dir="ltr">+967 700 062 223</div>
+                        </div>
+                        <button class="item-btn" onclick="copyText('+967700062223')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="social-flex">
+                    <a href="https://wa.me/967700062223" target="_blank" class="social-circle whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/are0eg" target="_blank" class="social-circle instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://t.me/Are0eg" target="_blank" class="social-circle telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div class="toast-modern" id="toastMessage">
+        <span id="toastText">تم النسخ ✓</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
